@@ -1,0 +1,1954 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>身体拯救计划 首页确认稿</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #fbf8ff;
+      --surface: #ffffff;
+      --surface-soft: #f4f7f3;
+      --surface-green: #eaf6ef;
+      --surface-green-2: #dff2e8;
+      --ink: #17211d;
+      --muted: #52615a;
+      --line: #dce8df;
+      --primary: #0f5238;
+      --primary-2: #1f6d4f;
+      --primary-3: #2d7d5c;
+      --primary-soft: #b1f0ce;
+      --primary-soft-2: #95d4b3;
+      --safe: #0d6b45;
+      --caution: #a46125;
+      --caution-bg: #fff1df;
+      --shadow: 0 18px 44px rgba(15, 82, 56, .09);
+      --soft-shadow: 0 10px 26px rgba(15, 82, 56, .07);
+      --radius-card: 24px;
+      --radius-md: 16px;
+      --radius-sm: 12px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 18% 12%, rgba(177, 240, 206, .38), transparent 28%),
+        radial-gradient(circle at 82% 20%, rgba(149, 212, 179, .24), transparent 30%),
+        linear-gradient(135deg, #f7fbf8 0%, #eef6f0 100%);
+      font-family: "Source Sans 3", "PingFang SC", "Microsoft YaHei", sans-serif;
+    }
+
+    .material-symbols-outlined {
+      font-variation-settings: "FILL" 0, "wght" 400, "GRAD" 0, "opsz" 24;
+      line-height: 1;
+    }
+
+    .page {
+      width: min(1180px, 100%);
+      margin: 0 auto;
+      padding: 34px 24px 48px;
+      display: grid;
+      grid-template-columns: minmax(280px, 420px) minmax(360px, 453px);
+      gap: 56px;
+      align-items: start;
+      justify-content: center;
+      overflow-x: hidden;
+    }
+
+    .brief {
+      position: sticky;
+      top: 28px;
+      padding: 28px;
+      border: 1px solid rgba(15, 82, 56, .12);
+      border-radius: var(--radius-card);
+      background: rgba(255, 255, 255, .68);
+      box-shadow: var(--soft-shadow);
+      backdrop-filter: blur(16px);
+    }
+
+    .brief small {
+      display: block;
+      margin-bottom: 12px;
+      color: var(--primary);
+      font-family: Lexend, sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .brief h1 {
+      margin: 0;
+      color: #10291f;
+      font-family: Lexend, "PingFang SC", sans-serif;
+      font-size: 34px;
+      line-height: 1.16;
+      letter-spacing: 0;
+    }
+
+    .brief p {
+      margin: 14px 0 0;
+      color: var(--muted);
+      font-size: 16px;
+      line-height: 1.72;
+    }
+
+    .brief ul {
+      margin: 22px 0 0;
+      padding: 0;
+      list-style: none;
+      display: grid;
+      gap: 10px;
+    }
+
+    .brief li {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      color: #274137;
+      font-size: 14px;
+      line-height: 1.55;
+    }
+
+    .brief li::before {
+      content: "";
+      width: 8px;
+      height: 8px;
+      flex: 0 0 8px;
+      margin-top: 8px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--primary), var(--primary-soft-2));
+    }
+
+    .palette {
+      display: flex;
+      gap: 8px;
+      margin-top: 24px;
+      flex-wrap: wrap;
+    }
+
+    .swatch {
+      width: 46px;
+      height: 46px;
+      border-radius: 14px;
+      border: 1px solid rgba(15, 82, 56, .12);
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .45);
+    }
+
+    .phone-wrap {
+      display: flex;
+      justify-content: center;
+      min-width: 0;
+      overflow: hidden;
+    }
+
+    .phone {
+      width: 402px;
+      height: 874px;
+      overflow: hidden;
+      border-radius: 34px;
+      background: var(--bg);
+      box-shadow: 0 28px 80px rgba(12, 48, 35, .18);
+      border: 1px solid rgba(15, 82, 56, .08);
+      position: relative;
+      max-width: 100vw;
+    }
+
+    .app {
+      height: 100%;
+      overflow-y: auto;
+      padding: 16px 20px 94px;
+      background:
+        linear-gradient(180deg, rgba(177, 240, 206, .14), rgba(251, 248, 255, 0) 220px),
+        var(--bg);
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+      overflow-x: hidden;
+    }
+
+    .app::-webkit-scrollbar,
+    .assessment::-webkit-scrollbar {
+      display: none;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      margin-bottom: 14px;
+    }
+
+    .brand h2 {
+      margin: 0;
+      color: var(--primary);
+      font-family: Lexend, "PingFang SC", sans-serif;
+      font-size: 23px;
+      line-height: 1.18;
+      letter-spacing: 0;
+    }
+
+    .brand p {
+      margin: 4px 0 0;
+      color: var(--ink);
+      font-size: 15px;
+      line-height: 1.35;
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .icon-button {
+      width: 32px;
+      height: 32px;
+      border: 0;
+      padding: 0;
+      background: transparent;
+      color: var(--primary);
+      display: grid;
+      place-items: center;
+    }
+
+    .avatar {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      overflow: hidden;
+      border: 3px solid var(--primary-soft);
+      background: var(--surface-green);
+      box-shadow: 0 4px 14px rgba(15, 82, 56, .12);
+    }
+
+    .avatar img {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: cover;
+    }
+
+    .hero {
+      height: 236px;
+      position: relative;
+      overflow: hidden;
+      border-radius: 22px;
+      padding: 26px 24px;
+      color: #d2f4df;
+      background:
+        radial-gradient(circle at 76% 32%, rgba(177, 240, 206, .22), transparent 20%),
+        radial-gradient(circle at 84% 80%, rgba(149, 212, 179, .18), transparent 28%),
+        linear-gradient(142deg, #0d4b34 0%, #1f6a4d 52%, #2d7d5c 100%);
+      box-shadow: 0 18px 36px rgba(15, 82, 56, .2);
+      transition: background .45s ease, transform .45s ease;
+    }
+
+    .hero::after {
+      content: "healing";
+      position: absolute;
+      right: -42px;
+      bottom: -38px;
+      color: rgba(177, 240, 206, .24);
+      font-family: "Material Symbols Outlined";
+      font-size: 150px;
+      line-height: 1;
+      transform: rotate(-33deg);
+      font-variation-settings: "FILL" 0, "wght" 300, "GRAD" 0, "opsz" 48;
+    }
+
+    .hero h3 {
+      position: absolute;
+      z-index: 1;
+      left: 24px;
+      top: 26px;
+      width: calc(100% - 48px);
+      margin: 0;
+      font-family: Lexend, "PingFang SC", sans-serif;
+      font-size: 25px;
+      line-height: 1.2;
+      letter-spacing: 0;
+      white-space: nowrap;
+      transition: opacity .28s ease, transform .28s ease;
+    }
+
+    .hero p {
+      position: absolute;
+      z-index: 1;
+      left: 24px;
+      top: 68px;
+      width: 245px;
+      min-height: 56px;
+      margin: 0;
+      color: rgba(233, 255, 242, .86);
+      font-size: 14px;
+      line-height: 1.55;
+      overflow: hidden;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      transition: opacity .28s ease, transform .28s ease;
+    }
+
+    .hero button {
+      position: absolute;
+      left: 24px;
+      bottom: 28px;
+      z-index: 1;
+      min-height: 48px;
+      margin: 0;
+      padding: 0 20px;
+      border: 0;
+      border-radius: 14px;
+      background: #07432d;
+      color: #ffffff;
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      font-family: Lexend, "PingFang SC", sans-serif;
+      font-size: 14px;
+      font-weight: 600;
+      box-shadow: 0 12px 24px rgba(5, 55, 36, .22);
+      transition: opacity .28s ease, transform .18s ease, background .28s ease;
+      cursor: pointer;
+    }
+
+    .hero button:active {
+      transform: scale(.98);
+    }
+
+    .hero.is-changing h3,
+    .hero.is-changing p,
+    .hero.is-changing button,
+    .hero.is-changing .hero-caption {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+
+    .hero-dots {
+      position: absolute;
+      z-index: 2;
+      right: 22px;
+      bottom: 20px;
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      padding: 6px 7px;
+      border-radius: 999px;
+      background: rgba(4, 45, 29, .18);
+      backdrop-filter: blur(8px);
+    }
+
+    .hero-dots button {
+      position: static;
+      width: 7px;
+      height: 7px;
+      min-height: 0;
+      border-radius: 999px;
+      border: 0;
+      padding: 0;
+      margin: 0;
+      background: rgba(218, 217, 227, .72);
+      box-shadow: none;
+      display: block;
+      color: transparent;
+      font-size: 0;
+      cursor: pointer;
+      transition: width .24s ease, background .24s ease;
+    }
+
+    .hero-dots button.active {
+      background: #ffffff;
+    }
+
+    .hero-caption {
+      display: none;
+    }
+
+    .section {
+      margin-top: 18px;
+    }
+
+    .entry-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 14px;
+    }
+
+    .entry {
+      min-width: 0;
+      min-height: 174px;
+      padding: 18px;
+      border-radius: 18px;
+      background: var(--surface);
+      border: 1px solid #dfe7e1;
+      box-shadow: var(--soft-shadow);
+      cursor: pointer;
+      transition: border-color .18s ease, transform .18s ease, box-shadow .18s ease;
+    }
+
+    .entry:active,
+    .recommend:active,
+    .part:active,
+    .checkin button:active,
+    .nav-item:active {
+      transform: scale(.98);
+    }
+
+    .entry.selected,
+    .recommend.selected,
+    .part.selected .part-icon {
+      border-color: var(--primary);
+      box-shadow: 0 10px 28px rgba(15, 82, 56, .12);
+    }
+
+    .entry-icon {
+      width: 48px;
+      height: 48px;
+      display: grid;
+      place-items: center;
+      margin-bottom: 15px;
+      border-radius: 15px;
+      color: var(--primary);
+      background: linear-gradient(135deg, rgba(177, 240, 206, .48), rgba(149, 212, 179, .3));
+    }
+
+    .entry.caution .entry-icon {
+      color: #9c3b38;
+      background: #ffdedd;
+    }
+
+    .entry h4 {
+      margin: 0 0 6px;
+      font-family: Lexend, "PingFang SC", sans-serif;
+      font-size: 18px;
+      line-height: 1.28;
+      letter-spacing: 0;
+    }
+
+    .entry p {
+      margin: 0;
+      color: #303b36;
+      font-size: 13px;
+      line-height: 1.42;
+      overflow-wrap: break-word;
+    }
+
+    .entry-kicker {
+      display: block;
+      margin-bottom: 9px;
+      color: var(--primary);
+      font-family: Lexend, "PingFang SC", sans-serif;
+      font-size: 12px;
+      font-weight: 700;
+      line-height: 1;
+    }
+
+    .entry.caution .entry-kicker {
+      color: #8f3a36;
+    }
+
+    .checkin {
+      margin-top: 20px;
+      padding: 15px 18px;
+      border-radius: 18px;
+      background: #eeedf7;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .check-left {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      min-width: 0;
+    }
+
+    .progress-ring {
+      width: 48px;
+      height: 48px;
+      flex: 0 0 48px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      color: var(--primary);
+      font-family: Lexend, sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      background:
+        radial-gradient(circle at center, #eeedf7 58%, transparent 60%),
+        conic-gradient(var(--primary) 0deg, #dad9e3 0deg);
+    }
+
+    .checkin h4 {
+      margin: 0;
+      font-family: Lexend, "PingFang SC", sans-serif;
+      font-size: 17px;
+      line-height: 1.35;
+    }
+
+    .checkin p {
+      margin: 2px 0 0;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.4;
+    }
+
+    .checkin button {
+      min-height: 40px;
+      padding: 0 22px;
+      border: 0;
+      border-radius: 999px;
+      background: #e4e2ee;
+      color: var(--primary);
+      font-family: Lexend, "PingFang SC", sans-serif;
+      font-size: 14px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .section-title {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+
+    .section-title h3 {
+      margin: 0;
+      font-family: Lexend, "PingFang SC", sans-serif;
+      font-size: 18px;
+      line-height: 1.3;
+      letter-spacing: 0;
+    }
+
+    .section-title a {
+      color: var(--primary);
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      font-family: Lexend, "PingFang SC", sans-serif;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .recommend-list {
+      display: grid;
+      gap: 12px;
+    }
+
+    .recommend {
+      min-height: 96px;
+      padding: 10px 12px;
+      border-radius: 18px;
+      background: var(--surface);
+      box-shadow: var(--soft-shadow);
+      display: grid;
+      grid-template-columns: 76px 1fr;
+      gap: 14px;
+      align-items: center;
+      border: 1px solid rgba(15, 82, 56, .04);
+      cursor: pointer;
+      transition: border-color .18s ease, transform .18s ease, box-shadow .18s ease;
+    }
+
+    .cover {
+      width: 76px;
+      height: 76px;
+      border-radius: 14px;
+      overflow: hidden;
+      background: var(--surface-green);
+    }
+
+    .cover img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      min-height: 22px;
+      padding: 0 8px;
+      border-radius: 7px;
+      color: var(--primary);
+      background: rgba(177, 240, 206, .42);
+      font-family: Lexend, "PingFang SC", sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      line-height: 1;
+    }
+
+    .tag.strong {
+      background: rgba(15, 82, 56, .1);
+    }
+
+    .recommend h4 {
+      margin: 0;
+      color: #111a16;
+      font-family: Lexend, "PingFang SC", sans-serif;
+      font-size: 16px;
+      line-height: 1.3;
+      letter-spacing: 0;
+    }
+
+    .recommend p {
+      margin: 2px 0 0;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.42;
+    }
+
+    .part-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+    }
+
+    .part {
+      display: grid;
+      justify-items: center;
+      gap: 8px;
+      cursor: pointer;
+      transition: transform .18s ease;
+    }
+
+    .part-icon {
+      width: 74px;
+      height: 74px;
+      border-radius: 18px;
+      display: grid;
+      place-items: center;
+      color: var(--primary);
+      background: #f2f1fb;
+      border: 1px solid transparent;
+      transition: background .18s ease, border-color .18s ease, color .18s ease;
+    }
+
+    .part.selected .part-icon {
+      color: var(--primary);
+      background: var(--surface-green);
+    }
+
+    .part-icon .material-symbols-outlined {
+      font-size: 34px;
+    }
+
+    .part-label {
+      color: #111a16;
+      font-size: 14px;
+    }
+
+    .safety {
+      margin-top: 24px;
+      padding: 22px 24px;
+      border-radius: 18px;
+      border-left: 4px solid rgba(15, 82, 56, .42);
+      background: #f2f1fb;
+    }
+
+    .safety-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--primary);
+      margin-bottom: 10px;
+    }
+
+    .safety h4 {
+      margin: 0;
+      font-family: Lexend, "PingFang SC", sans-serif;
+      font-size: 20px;
+      line-height: 1.25;
+    }
+
+    .safety p {
+      margin: 0;
+      color: #3f4a44;
+      font-size: 14px;
+      line-height: 1.78;
+    }
+
+    .bottom-nav {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 72px;
+      padding: 8px 24px 9px;
+      background: rgba(255, 255, 255, .94);
+      box-shadow: 0 -6px 18px rgba(15, 82, 56, .06);
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      align-items: center;
+      backdrop-filter: blur(16px);
+    }
+
+    .bottom-nav.hidden {
+      display: none;
+    }
+
+    .nav-item {
+      min-height: 50px;
+      color: #111a16;
+      text-decoration: none;
+      display: grid;
+      justify-items: center;
+      align-content: center;
+      gap: 3px;
+      font-family: Lexend, sans-serif;
+      font-size: 15px;
+    }
+
+    .nav-item .material-symbols-outlined {
+      font-size: 25px;
+    }
+
+    .nav-item.active {
+      width: 78px;
+      border-radius: 999px;
+      justify-self: center;
+      color: #c7efd8;
+      background: var(--primary-2);
+    }
+
+    .nav-item.active .material-symbols-outlined {
+      font-variation-settings: "FILL" 1, "wght" 400, "GRAD" 0, "opsz" 24;
+    }
+
+    .screen-view.hidden {
+      display: none;
+    }
+
+    .assessment {
+      height: 100%;
+      overflow-y: auto;
+      padding: 0 20px 96px;
+      background:
+        linear-gradient(180deg, rgba(177, 240, 206, .12), rgba(251, 248, 255, 0) 180px),
+        var(--bg);
+      position: relative;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .assessment-header {
+      height: 56px;
+      display: grid;
+      grid-template-columns: 42px 1fr 42px;
+      align-items: center;
+      gap: 8px;
+      margin: 0 -3px;
+    }
+
+    .assessment-header button {
+      width: 40px;
+      height: 40px;
+      border: 0;
+      border-radius: 50%;
+      background: transparent;
+      color: var(--primary);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+    }
+
+    .assessment-header h2 {
+      margin: 0;
+      text-align: center;
+      color: var(--primary);
+      font-family: Lexend, "PingFang SC", sans-serif;
+      font-size: 20px;
+      letter-spacing: 0;
+    }
+
+    .progress-block {
+      margin-top: 18px;
+    }
+
+    .progress-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      color: var(--primary);
+      font-family: Lexend, "PingFang SC", sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .progress-row span:last-child {
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .progress-track {
+      height: 8px;
+      border-radius: 999px;
+      background: #e3e1ec;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 33.33%;
+      border-radius: 999px;
+      background: var(--primary);
+      transition: width .35s ease;
+    }
+
+    .assessment-step {
+      display: none;
+      margin-top: 30px;
+    }
+
+    .assessment-step.active {
+      display: block;
+    }
+
+    .assessment-title {
+      margin: 0;
+      color: var(--ink);
+      font-family: Lexend, "PingFang SC", sans-serif;
+      font-size: 24px;
+      line-height: 1.3;
+      letter-spacing: 0;
+    }
+
+    .assessment-desc {
+      margin: 10px 0 0;
+      color: var(--muted);
+      font-size: 16px;
+      line-height: 1.55;
+    }
+
+    .area-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-top: 26px;
+    }
+
+    .area-card {
+      border: 2px solid transparent;
+      border-radius: 16px;
+      padding: 8px;
+      background: var(--surface);
+      box-shadow: var(--soft-shadow);
+      cursor: pointer;
+      transition: border-color .18s ease, background .18s ease, transform .18s ease;
+    }
+
+    .area-card:active,
+    .risk-card:active {
+      transform: scale(.97);
+    }
+
+    .area-card.selected {
+      border-color: var(--primary);
+      background: var(--surface-green);
+    }
+
+    .area-card img {
+      width: 100%;
+      aspect-ratio: 1;
+      display: block;
+      object-fit: cover;
+      border-radius: 12px;
+      background: var(--primary-soft);
+    }
+
+    .area-card span {
+      display: block;
+      padding: 11px 0 4px;
+      text-align: center;
+      font-family: Lexend, "PingFang SC", sans-serif;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .risk-list {
+      display: grid;
+      gap: 14px;
+      margin-top: 26px;
+    }
+
+    .risk-card {
+      display: grid;
+      grid-template-columns: 42px 1fr;
+      gap: 14px;
+      align-items: center;
+      padding: 18px;
+      border: 1px solid rgba(112, 121, 115, .24);
+      border-radius: 16px;
+      background: var(--surface);
+      box-shadow: var(--soft-shadow);
+      cursor: pointer;
+      transition: border-color .18s ease, background .18s ease, transform .18s ease;
+    }
+
+    .risk-card.selected {
+      border-color: var(--primary);
+      background: var(--surface-green);
+    }
+
+    .risk-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      color: var(--primary);
+      background: rgba(177, 240, 206, .34);
+    }
+
+    .risk-card p {
+      margin: 0;
+      color: var(--ink);
+      font-size: 15px;
+      line-height: 1.45;
+    }
+
+    .pain-card {
+      margin-top: 26px;
+      padding: 28px 20px;
+      text-align: center;
+      border-radius: 20px;
+      background: var(--surface);
+      border: 1px solid rgba(112, 121, 115, .18);
+      box-shadow: var(--soft-shadow);
+    }
+
+    .pain-emoji {
+      font-size: 58px;
+      line-height: 1;
+      transition: transform .15s ease;
+    }
+
+    .pain-value {
+      margin-top: 16px;
+      display: flex;
+      justify-content: center;
+      align-items: baseline;
+      gap: 6px;
+      color: var(--primary);
+      font-family: Lexend, sans-serif;
+      font-weight: 700;
+    }
+
+    .pain-value strong {
+      font-size: 38px;
+      line-height: 1;
+    }
+
+    .pain-status {
+      margin: 10px 0 0;
+      color: var(--primary);
+      font-family: Lexend, "PingFang SC", sans-serif;
+      font-size: 20px;
+      font-weight: 700;
+    }
+
+    .pain-desc {
+      margin: 6px auto 0;
+      max-width: 300px;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.55;
+    }
+
+    .pain-slider {
+      width: 100%;
+      margin-top: 28px;
+      accent-color: var(--primary);
+    }
+
+    .scale-row {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 10px;
+      color: var(--muted);
+      font-family: Lexend, sans-serif;
+      font-size: 12px;
+    }
+
+    .info-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-top: 26px;
+    }
+
+    .info-box {
+      padding: 15px;
+      border-radius: 16px;
+      background: rgba(177, 240, 206, .2);
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    .info-box strong {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 7px;
+      color: var(--primary);
+      font-family: Lexend, "PingFang SC", sans-serif;
+      font-size: 13px;
+    }
+
+    .assessment-footer {
+      position: sticky;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      padding: 16px 0 20px;
+      background: linear-gradient(180deg, rgba(251, 248, 255, 0), var(--bg) 28%);
+    }
+
+    .primary-action,
+    .secondary-action {
+      width: 100%;
+      min-height: 52px;
+      border: 0;
+      border-radius: 14px;
+      font-family: Lexend, "PingFang SC", sans-serif;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: opacity .18s ease, transform .18s ease, background .18s ease;
+    }
+
+    .primary-action {
+      color: #fff;
+      background: var(--primary);
+      box-shadow: 0 12px 24px rgba(15, 82, 56, .18);
+    }
+
+    .primary-action:active,
+    .secondary-action:active {
+      transform: scale(.98);
+    }
+
+    .primary-action:disabled {
+      opacity: .45;
+      cursor: not-allowed;
+      box-shadow: none;
+    }
+
+    .report-hero {
+      padding: 34px 18px 26px;
+      text-align: center;
+    }
+
+    .risk-badge {
+      width: 130px;
+      height: 130px;
+      margin: 0 auto 24px;
+      border-radius: 50%;
+      border: 4px solid rgba(15, 82, 56, .16);
+      display: grid;
+      place-items: center;
+      color: var(--primary);
+      background: rgba(177, 240, 206, .16);
+    }
+
+    .risk-badge .material-symbols-outlined {
+      font-size: 46px;
+      font-variation-settings: "FILL" 1, "wght" 400, "GRAD" 0, "opsz" 48;
+    }
+
+    .report-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin: 24px 0;
+    }
+
+    .report-stat {
+      padding: 18px 12px;
+      border-radius: 16px;
+      text-align: center;
+      background: var(--surface);
+      border: 1px solid rgba(112, 121, 115, .18);
+      box-shadow: var(--soft-shadow);
+    }
+
+    .report-stat span {
+      display: block;
+      color: var(--muted);
+      font-size: 12px;
+      margin-bottom: 6px;
+    }
+
+    .report-stat strong {
+      color: var(--ink);
+      font-family: Lexend, "PingFang SC", sans-serif;
+      font-size: 19px;
+    }
+
+    .program-card {
+      overflow: hidden;
+      border-radius: 18px;
+      background: var(--surface);
+      box-shadow: var(--soft-shadow);
+      border: 1px solid rgba(112, 121, 115, .18);
+    }
+
+    .program-card img {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      display: block;
+      object-fit: cover;
+    }
+
+    .program-body {
+      padding: 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .program-body h4 {
+      margin: 0 0 6px;
+      font-family: Lexend, "PingFang SC", sans-serif;
+      font-size: 18px;
+    }
+
+    .play-button {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 0;
+      color: #fff;
+      background: var(--primary);
+      display: grid;
+      place-items: center;
+      flex: 0 0 44px;
+    }
+
+    @media (max-width: 940px) {
+      .page {
+        grid-template-columns: 1fr;
+        gap: 28px;
+      }
+
+      .brief {
+        position: static;
+      }
+    }
+
+    @media (max-width: 520px) {
+      html,
+      body {
+        width: 100%;
+        max-width: 100%;
+        overflow-x: hidden;
+      }
+
+      .page {
+        width: 100vw;
+        max-width: 100vw;
+        padding: 0;
+        overflow-x: hidden;
+        display: block;
+      }
+
+      .brief {
+        display: none;
+      }
+
+      .phone {
+        position: fixed;
+        inset: 0;
+        width: 100%;
+        max-width: 100%;
+        height: 100dvh;
+        min-height: 100dvh;
+        border-radius: 0;
+        border: 0;
+        box-shadow: none;
+      }
+
+      .app {
+        height: 100dvh;
+        width: 100%;
+        max-width: 100%;
+        box-sizing: border-box;
+        padding-left: 16px;
+        padding-right: 16px;
+        overflow-x: hidden;
+      }
+
+      .phone-wrap {
+        display: block;
+        width: 100%;
+        max-width: 100%;
+        overflow: hidden;
+      }
+
+      .brand {
+        min-width: 0;
+      }
+
+      .brand h2,
+      .brand p {
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      .top-actions {
+        flex: 0 0 auto;
+        gap: 12px;
+      }
+
+      .topbar,
+      .hero,
+      .entry-grid,
+      .checkin,
+      .section,
+      .safety {
+        box-sizing: border-box;
+        width: 100%;
+        max-width: 100%;
+      }
+
+      .hero h3 {
+        width: calc(100% - 48px);
+      }
+
+      .hero p {
+        width: min(245px, calc(100% - 48px));
+      }
+
+      .recommend {
+        grid-template-columns: 76px minmax(0, 1fr);
+      }
+
+      .recommend h4,
+      .recommend p {
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+
+      .entry-grid {
+        gap: 10px;
+      }
+
+      .entry {
+        min-height: 168px;
+        padding: 15px;
+      }
+
+      .entry-icon {
+        width: 44px;
+        height: 44px;
+        margin-bottom: 13px;
+      }
+
+      .entry h4 {
+        font-size: 17px;
+      }
+
+      .entry p {
+        font-size: 12px;
+      }
+
+      .entry-kicker {
+        font-size: 11px;
+      }
+
+      .bottom-nav {
+        width: 100vw;
+        padding-left: 22px;
+        padding-right: 22px;
+      }
+
+      .nav-item {
+        font-size: 14px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <aside class="brief">
+      <small>Homepage Style / Final Candidate</small>
+      <h1>方案 1：绿色系高级简约版</h1>
+      <p>保留“专业清爽”的可信感，渐变只在绿色范围内变化。标签、图片卡片、图标体系和底部导航参考上传稿，同时把“自测”调整为更稳的问答式“自查”。</p>
+      <ul>
+        <li>主色控制在深绿、愈合绿、浅薄荷绿之间，不做大面积蓝橙混色。</li>
+        <li>图片内容沿用办公室舒缓、健身房入门两类真实场景。</li>
+        <li>顶部 Hero 已实现三张轮播：疼痛自查 / 小白启动 / 今日任务。</li>
+      </ul>
+      <div class="palette" aria-label="绿色色板">
+        <span class="swatch" style="background:#0f5238"></span>
+        <span class="swatch" style="background:#1f6d4f"></span>
+        <span class="swatch" style="background:#2d7d5c"></span>
+        <span class="swatch" style="background:#95d4b3"></span>
+        <span class="swatch" style="background:#eaf6ef"></span>
+      </div>
+    </aside>
+
+    <section class="phone-wrap" aria-label="身体拯救计划首页设计图">
+      <div class="phone">
+        <div class="app screen-view" id="homeView">
+          <header class="topbar">
+            <div class="brand">
+              <h2>身体拯救计划</h2>
+              <p>今天身体哪里需要被照顾？</p>
+            </div>
+            <div class="top-actions">
+              <button class="icon-button" aria-label="通知">
+                <span class="material-symbols-outlined">notifications</span>
+              </button>
+              <div class="avatar">
+                <img alt="用户头像" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD2gEvi6iVbXgvfnhvbuHPuxZS3aAyKs-G4Ci08dt2l3zUxawMJYqKKK5GpLXDLU3kVDxBNnKIYT4_hPe68BpwgcUXiEPNbDicUKA8xuP2q_pqzv2SO5ScGq3NvIdFlzfGvOY_ExGL_gsFRLrP9pyEuakTsrXRDVY65sc_7EE1z3inb1P0lUxrHkezg8ZAr4tXsWJpimOka0VHxTX_IA3aAlch_sLDv_DbmwyPujfg-inbltHrZPADgWs8aTHEAlg0DsJaE_ofaaacs">
+              </div>
+            </div>
+          </header>
+
+          <section class="hero" id="heroCarousel" aria-label="顶部推荐轮播">
+            <h3 id="heroTitle">哪里不舒服，先别硬扛</h3>
+            <p id="heroText">用 2 分钟问答判断今天适不适合运动，再推荐低强度动作。</p>
+            <button id="heroButton" type="button">
+              先做2分钟自查
+              <span class="material-symbols-outlined">arrow_forward</span>
+            </button>
+            <div class="hero-caption" id="heroCaption">疼痛自查</div>
+            <div class="hero-dots" aria-label="轮播指示">
+              <button class="active" type="button" aria-label="切换到疼痛自查"></button>
+              <button type="button" aria-label="切换到小白启动"></button>
+              <button type="button" aria-label="切换到今日任务"></button>
+            </div>
+          </section>
+
+          <section class="section entry-grid" aria-label="核心入口">
+            <article class="entry caution" data-home-select data-open-assessment>
+              <div class="entry-icon">
+                <span class="material-symbols-outlined">emergency_home</span>
+              </div>
+              <span class="entry-kicker">不舒服时先走这里</span>
+              <h4>疼痛自查</h4>
+              <p>用 2 分钟问答判断今天适不适合运动。</p>
+            </article>
+            <article class="entry" data-home-select>
+              <div class="entry-icon">
+                <span class="material-symbols-outlined">rocket_launch</span>
+              </div>
+              <span class="entry-kicker">想开始运动走这里</span>
+              <h4>小白启动营</h4>
+              <p>不会用器械、不知道练什么，从每日 5 分钟开始。</p>
+            </article>
+          </section>
+
+          <section class="checkin" aria-label="今日打卡" data-home-select>
+            <div class="check-left">
+              <div class="progress-ring">0%</div>
+              <div>
+                <h4>今天完成了吗？</h4>
+                <p>还差 5 分钟 | 连续 0 天</p>
+              </div>
+            </div>
+            <button>去打卡</button>
+          </section>
+
+          <section class="section">
+            <div class="section-title">
+              <h3>今日 5 分钟推荐</h3>
+              <a href="#">全部 <span class="material-symbols-outlined">chevron_right</span></a>
+            </div>
+            <div class="recommend-list">
+              <article class="recommend" data-home-select>
+                <div class="cover">
+                  <img alt="办公室肩颈舒缓训练" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCg9tmpVhaEWsBcc-PwR6uuiGwxXSSWHkY4kxbBGpHuSXxPXIdbLGw2LvuyIliaADGYTr4Wo_zW-YUciQofa8NTduXEcf8wVissvq-K46MdKeO1lzTFiLphAZJKHmstmg403akoceWzolf4HtN5636K2h6gzO0dD7D89BzENQEiYj5l3ojDQiOgH6datJZ45JdEeqaZ1N9tJcOC7f52WwGVOO6PyoxcyGafADWA4MEGT8IwuDOTdzRHbXzN_3_IXD6uLfWoDI9SDzMT">
+                </div>
+                <div>
+                  <div class="tag-row">
+                    <span class="tag strong">推荐</span>
+                    <span class="tag">5分钟</span>
+                  </div>
+                  <h4>办公桌肩颈急救</h4>
+                  <p>深度缓解久坐带来的僵硬感</p>
+                </div>
+              </article>
+              <article class="recommend" data-home-select>
+                <div class="cover">
+                  <img alt="健身房新手入门" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC2biz4eogqvRxToQMMI_r5LOxodBJlQMEh6HDbjKnCJK3D0Bt_l50oiilU3ev_qkjpll4LfM5C5CuX7RI42dQRIcmytKH96itbh0gj8XiWt3mBn6uHZAvArXAZVGadpRWHsTWFACg7ujGlatCGU8MQnkEyY2bBnW2wtyZD9aq7OF5qR44XAGRthklpJ1ZoJTC1FIE71UKJv3pi4KDXQH5u3TLNlHY0dr3ol82-Cp4MDCKqgI4mm0wfeKgZDYlzD3E6BfTB8QHVeK1J">
+                </div>
+                <div>
+                  <div class="tag-row">
+                    <span class="tag strong">新手营</span>
+                    <span class="tag">8分钟</span>
+                  </div>
+                  <h4>第一次进健身房先做什么</h4>
+                  <p>给新手的健身房生存指南</p>
+                </div>
+              </article>
+            </div>
+          </section>
+
+          <section class="section">
+            <div class="section-title">
+              <h3>按不舒服的位置找内容</h3>
+            </div>
+            <div class="part-grid">
+              <div class="part" data-home-select>
+                <span class="part-icon"><span class="material-symbols-outlined">person_raised_hand</span></span>
+                <span class="part-label">肩颈</span>
+              </div>
+              <div class="part" data-home-select>
+                <span class="part-icon"><span class="material-symbols-outlined">accessibility_new</span></span>
+                <span class="part-label">腰背</span>
+              </div>
+              <div class="part" data-home-select>
+                <span class="part-icon"><span class="material-symbols-outlined">directions_walk</span></span>
+                <span class="part-label">膝盖</span>
+              </div>
+              <div class="part" data-home-select>
+                <span class="part-icon"><span class="material-symbols-outlined">event_seat</span></span>
+                <span class="part-label">久坐</span>
+              </div>
+            </div>
+          </section>
+
+          <footer class="safety">
+            <div class="safety-title">
+              <span class="material-symbols-outlined">verified_user</span>
+              <h4>先安全，再训练</h4>
+            </div>
+            <p>如果您目前经历剧烈疼痛、麻木、肢体无力、急性外伤，或处于术后恢复期，请停止自查与训练，先咨询专业医疗人员。</p>
+          </footer>
+        </div>
+
+        <section class="assessment screen-view hidden" id="assessmentView" aria-label="疼痛自查流程">
+          <header class="assessment-header">
+            <button type="button" id="assessmentBack" aria-label="返回首页">
+              <span class="material-symbols-outlined">arrow_back</span>
+            </button>
+            <h2>疼痛自查</h2>
+            <span></span>
+          </header>
+
+          <div class="progress-block">
+            <div class="progress-row">
+              <span id="stepCounter">步骤 1 / 3</span>
+              <span id="stepName">选择部位</span>
+            </div>
+            <div class="progress-track">
+              <div class="progress-fill" id="assessmentProgress"></div>
+            </div>
+          </div>
+
+          <div class="assessment-step active" data-step="1">
+            <h3 class="assessment-title">你哪里感到不舒服？</h3>
+            <p class="assessment-desc">请选择一个主要不适部位，我们将为你匹配相应的筛查方案。</p>
+            <div class="area-grid">
+              <button class="area-card" type="button" data-area="肩颈">
+                <img alt="肩颈" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAI4tBxdvG8mJnyiJfpuKjJMsNnHu-4dEDVE6XcJ0ag5AAT8Ay5BYmtfQyOKWJVImM4Q_vkXOkamacXII4A-EKNDSVXoNolq3feipuQpZ2S-13UA0C02yAvN2gILLUxYB_NGIfPSBlDcKgc3fqtAzqJ6E3OzgIx_HBv21DvastDrzIGhn0Nzug5BE49H7RdVPwCPN2CTxD834AvnxuBdhUMWQH3PhfrhMbkSoT1AY0AI4b7thos76qIop7-2U8N_Mkagdh7taEO51X1">
+                <span>肩颈</span>
+              </button>
+              <button class="area-card" type="button" data-area="腰背">
+                <img alt="腰背" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDRYbJh73DZZ5E4JGL7clvTPxCmIeFHPTe-Z4RnzFfxGDPZEQNgHnDwsXdy5ZACFDPN1-iFwg18wfWyDZsch08NJul56DcrtPm5aMJY3t_LNzscleBpP57wxFX_AUqu6wE9EloBeMsPxFHN20QoqaXdOUNM5NlFcqds8QtfGMNzyqDEVmGYNqkAFpd_uca2kcb1NFf6MJbVK0ITkiS5Xw-r2BOrI7JNBq-kQwEhn0S7M2GE61Vh-DJ4c7k7bFp7eo4vCpiClRzOcTMj">
+                <span>腰背</span>
+              </button>
+              <button class="area-card" type="button" data-area="膝盖">
+                <img alt="膝盖" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBvoFCOjnU1z4J_0VkvoaweoSG0bH3Q4LEatFa3jRwcSzBttDr0SN7CUJM0smFpKNOIZrvNkJxy3MwUle00cBX4W1nxS03WsZXZaGvmfja6eZ9TtkbYh2M7Llas0DTFtGp4FyaG7isAsx80wR73xR2iWQT9Pi-Z6LvNGIGSQT22SwHQdKzN8Q1xIFswbHVCVGDcGPYCBY-RTyC8COOZrnA5JPRPMl08lK72DbJdXO-Xc9obDyn-kv3Z2E_x-qn_tkik49OlqxvKb_2c">
+                <span>膝盖</span>
+              </button>
+              <button class="area-card" type="button" data-area="髋部">
+                <img alt="髋部" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBvo2RvZzJw6U1kHdaEPzPtAJEioHlXmgQu3ndFGLwhizRh2Z5M4dWMaAnmZ9jO1INB6iiWsMNiFq7x9ErwVWgGNORww-ifF44zBJ1EqXG5nVBw7ncopixlIgevX75-gukx_PwAPq-gDQd_lp14u_ThkEA7UrtTp7xc7xOIuRZUeBAwSdYctmLUMexQ3DOivuMB9ztjK-pDsDaLFLTXOTBpVoe2ndmc2zeqSY_DcQQiBoQT7sz5ZEoKMXJwjAOaUec1Oly5joiI577-">
+                <span>髋部</span>
+              </button>
+              <button class="area-card" type="button" data-area="手部">
+                <img alt="手部" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCv-U0gqZpDIyFHDYLvzTKWBzrz6nKcpjJa4ixDJ5tB7SOkXYTMfRtViex3WSsRCoQnmmIyQof198mvvyw6JRU4ehWYVRqB8WdFfA4ZzCj691GZnyBuRRfbUQG9x2VPz8DPYA_NO1UYuEeyfNQUTAUA6U_EAMZGKx1s7dBUY_q7DX8hPsrzX9eqkKOSKZUl8q2yn7YI8-QqhLHeLrlyroVjOBu024VbjOuXTE0NZdscqFzKwW_ATfyXOU5ye_dc_698KEgBJlfoRcfk">
+                <span>手部</span>
+              </button>
+              <button class="area-card" type="button" data-area="足踝">
+                <img alt="足踝" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAlJluUGzi2dsIoJTiW_ORI_MYVCnhaL8BU0mGr6TCSUut4Uia8R7S9-tEyo_Dp_nn_TQTvqvJ05GZbPnsyP26gGwsLnLmG_yA80h5XEhCKTD0g3Nr-bHvr2HpI_5QzznBuyQKPC2ttJc3EDAyCUsg2FWrd1ua6OHKopyxybTlGi0MfRhvHhFRn9jgkvthIbCRuN6BMapUGfE-kRxTAg2UqlsoP0pTZR-YOnbAnorcXurWcGjztSNLd55_Bq-EQhhh8Lv6DbiIxFoJq">
+                <span>足踝</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="assessment-step" data-step="2">
+            <h3 class="assessment-title">安全风险排查</h3>
+            <p class="assessment-desc">为了你的安全，请确认是否存在以下任何一种情况。</p>
+            <div class="risk-list">
+              <button class="risk-card" type="button" data-risk="严重外伤或骨折">
+                <span class="risk-icon"><span class="material-symbols-outlined">emergency_home</span></span>
+                <p>最近是否有过严重外伤或骨折？</p>
+              </button>
+              <button class="risk-card" type="button" data-risk="麻木无力或放射感">
+                <span class="risk-icon"><span class="material-symbols-outlined">neurology</span></span>
+                <p>疼痛是否伴有麻木、无力或放射感？</p>
+              </button>
+              <button class="risk-card" type="button" data-risk="夜间疼痛加剧">
+                <span class="risk-icon"><span class="material-symbols-outlined">bedtime</span></span>
+                <p>休息时或夜间疼痛是否会加剧？</p>
+              </button>
+              <button class="risk-card" type="button" data-risk="近期手术">
+                <span class="risk-icon"><span class="material-symbols-outlined">medical_services</span></span>
+                <p>是否近期进行过相关部位的手术？</p>
+              </button>
+              <button class="risk-card" type="button" data-risk="none">
+                <span class="risk-icon"><span class="material-symbols-outlined">check_circle</span></span>
+                <p>以上均无</p>
+              </button>
+            </div>
+          </div>
+
+          <div class="assessment-step" data-step="3">
+            <h3 class="assessment-title">目前的疼痛程度是？</h3>
+            <p class="assessment-desc">请根据过去 24 小时内的真实感受选择。</p>
+            <div class="pain-card">
+              <div class="pain-emoji" id="painEmoji">😊</div>
+              <div class="pain-value">
+                <strong id="painValue">0</strong>
+                <span>/ 10</span>
+              </div>
+              <div class="pain-status" id="painStatus">无痛</div>
+              <p class="pain-desc" id="painDesc">身体感觉完全正常，无任何不适。</p>
+              <input class="pain-slider" id="painSlider" type="range" min="0" max="10" step="1" value="0">
+              <div class="scale-row">
+                <span>0 无痛</span>
+                <span>5 中度</span>
+                <span>10 剧烈</span>
+              </div>
+            </div>
+            <div class="info-grid">
+              <div class="info-box">
+                <strong><span class="material-symbols-outlined">lightbulb</span>自测建议</strong>
+                静止休息和轻微活动后分别感受，取最高值。
+              </div>
+              <div class="info-box">
+                <strong><span class="material-symbols-outlined">info</span>什么是 VAS</strong>
+                视觉模拟评分法是通用的疼痛评估方式。
+              </div>
+            </div>
+          </div>
+
+          <div class="assessment-step" data-step="4">
+            <div class="report-hero">
+              <div class="risk-badge">
+                <div>
+                  <span class="material-symbols-outlined" id="reportIcon">check_circle</span>
+                  <div id="reportRisk">低风险</div>
+                </div>
+              </div>
+              <h3 class="assessment-title" id="reportTitle">评估完成：建议开始轻度修复</h3>
+              <p class="assessment-desc" id="reportDesc">基于你的自查，你目前适合进行低强度拉伸和放松。</p>
+            </div>
+            <div class="report-grid">
+              <div class="report-stat">
+                <span>主要部位</span>
+                <strong id="reportArea">肩颈</strong>
+              </div>
+              <div class="report-stat">
+                <span>疼痛程度</span>
+                <strong><span id="reportPain">0</span> / 10</strong>
+              </div>
+            </div>
+            <div class="program-card">
+              <img alt="肩颈舒缓基础课" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBCtiIhdJywAp82bm0nQppAOh9K60FCUI5__4SYUa8DtsuSZyGIUQYku6ZfZ7AVsBjr3a5GDkIa0Doa8FsjVrDTf29gedjhEBAVVOVEkemR9QgTRJlcUoOVBGaxLyCcn3RxwSopqoTlwUzKsgaDrchQZzIjQRRYtfa9jTLJUSuAGVJVg2fMYtn0ZkBIu68-JrSJv7ry-wI_bxHW_3osVrZsFuD8gMa-Nvvhl9XBPcqUCMG4DPNji_KFtHkNEoY4zzfWPRud34mTE8z5">
+              <div class="program-body">
+                <div>
+                  <h4 id="programTitle">肩颈舒缓基础课</h4>
+                  <div class="tag-row">
+                    <span class="tag strong">5分钟</span>
+                    <span class="tag">4项动作</span>
+                  </div>
+                </div>
+                <button class="play-button" type="button" aria-label="播放训练">
+                  <span class="material-symbols-outlined">play_arrow</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <footer class="assessment-footer">
+            <button class="primary-action" id="assessmentNext" type="button" disabled>下一步</button>
+          </footer>
+        </section>
+
+        <nav class="bottom-nav" aria-label="底部导航">
+          <a class="nav-item active" href="#">
+            <span class="material-symbols-outlined">home</span>
+            Home
+          </a>
+          <a class="nav-item" href="#">
+            <span class="material-symbols-outlined">fitness_center</span>
+            Plan
+          </a>
+          <a class="nav-item" href="#">
+            <span class="material-symbols-outlined">person</span>
+            My
+          </a>
+        </nav>
+      </div>
+    </section>
+  </main>
+  <script>
+    const heroSlides = [
+      {
+        title: "哪里不舒服，先别硬扛",
+        text: "用 2 分钟问答判断今天适不适合运动，再推荐低强度动作。",
+        button: "先做2分钟自查",
+        caption: "疼痛自查",
+        bg: "radial-gradient(circle at 74% 30%, rgba(177, 240, 206, .16), transparent 21%), radial-gradient(circle at 88% 82%, rgba(74, 138, 104, .18), transparent 30%), linear-gradient(142deg, #073923 0%, #0f5238 54%, #1f6d4f 100%)"
+      },
+      {
+        title: "从 5 分钟开始动起来",
+        text: "不会器械、不知道练什么，也可以先完成一个低压力入门任务。",
+        button: "进入小白启动营",
+        caption: "小白启动",
+        bg: "radial-gradient(circle at 76% 28%, rgba(224, 255, 239, .34), transparent 22%), radial-gradient(circle at 88% 84%, rgba(177, 240, 206, .28), transparent 30%), linear-gradient(142deg, #1c684c 0%, #2f8b67 52%, #58ad82 100%)"
+      },
+      {
+        title: "今日 5 分钟身体修复",
+        text: "先从肩颈放松开始，给久坐后的身体一个低压力重启。",
+        button: "开始今日任务",
+        caption: "今日任务",
+        bg: "radial-gradient(circle at 76% 28%, rgba(255, 255, 255, .22), transparent 22%), radial-gradient(circle at 88% 80%, rgba(149, 212, 179, .2), transparent 28%), linear-gradient(142deg, #164c3c 0%, #28775d 50%, #8bcfad 100%)"
+      }
+    ];
+
+    const hero = document.querySelector("#heroCarousel");
+    const heroTitle = document.querySelector("#heroTitle");
+    const heroText = document.querySelector("#heroText");
+    const heroButton = document.querySelector("#heroButton");
+    const heroCaption = document.querySelector("#heroCaption");
+    const heroDots = Array.from(document.querySelectorAll(".hero-dots button"));
+    let heroIndex = 0;
+    let heroTimer;
+
+    function renderHeroSlide(index) {
+      heroIndex = index;
+      hero.classList.add("is-changing");
+      window.setTimeout(() => {
+        const slide = heroSlides[heroIndex];
+        heroTitle.textContent = slide.title;
+        heroText.textContent = slide.text;
+        heroButton.firstChild.nodeValue = slide.button + " ";
+        heroCaption.textContent = slide.caption;
+        hero.style.background = slide.bg;
+        heroDots.forEach((dot, dotIndex) => {
+          dot.classList.toggle("active", dotIndex === heroIndex);
+        });
+        hero.classList.remove("is-changing");
+      }, 220);
+    }
+
+    function startHeroTimer() {
+      window.clearInterval(heroTimer);
+      heroTimer = window.setInterval(() => {
+        renderHeroSlide((heroIndex + 1) % heroSlides.length);
+      }, 3600);
+    }
+
+    heroDots.forEach((dot, index) => {
+      dot.addEventListener("click", () => {
+        renderHeroSlide(index);
+        startHeroTimer();
+      });
+    });
+
+    let swipeStartX = 0;
+    let swipeStartY = 0;
+    let swipeTracking = false;
+
+    function nextHeroSlide(direction) {
+      const nextIndex = (heroIndex + direction + heroSlides.length) % heroSlides.length;
+      renderHeroSlide(nextIndex);
+      startHeroTimer();
+    }
+
+    hero.addEventListener("touchstart", (event) => {
+      const touch = event.touches[0];
+      swipeStartX = touch.clientX;
+      swipeStartY = touch.clientY;
+      swipeTracking = true;
+    }, { passive: true });
+
+    hero.addEventListener("touchend", (event) => {
+      if (!swipeTracking) return;
+      const touch = event.changedTouches[0];
+      const deltaX = touch.clientX - swipeStartX;
+      const deltaY = touch.clientY - swipeStartY;
+      swipeTracking = false;
+
+      if (Math.abs(deltaX) > 42 && Math.abs(deltaX) > Math.abs(deltaY) * 1.4) {
+        nextHeroSlide(deltaX < 0 ? 1 : -1);
+      }
+    }, { passive: true });
+
+    hero.addEventListener("pointerdown", (event) => {
+      if (event.pointerType === "touch") return;
+      swipeStartX = event.clientX;
+      swipeStartY = event.clientY;
+      swipeTracking = true;
+    });
+
+    hero.addEventListener("pointerup", (event) => {
+      if (!swipeTracking || event.pointerType === "touch") return;
+      const deltaX = event.clientX - swipeStartX;
+      const deltaY = event.clientY - swipeStartY;
+      swipeTracking = false;
+
+      if (Math.abs(deltaX) > 42 && Math.abs(deltaX) > Math.abs(deltaY) * 1.4) {
+        nextHeroSlide(deltaX < 0 ? 1 : -1);
+      }
+    });
+
+    const homeView = document.querySelector("#homeView");
+    const assessmentView = document.querySelector("#assessmentView");
+    const bottomNav = document.querySelector(".bottom-nav");
+    const assessmentBack = document.querySelector("#assessmentBack");
+    const assessmentNext = document.querySelector("#assessmentNext");
+    const stepCounter = document.querySelector("#stepCounter");
+    const stepName = document.querySelector("#stepName");
+    const assessmentProgress = document.querySelector("#assessmentProgress");
+    const assessmentSteps = Array.from(document.querySelectorAll(".assessment-step"));
+    const areaCards = Array.from(document.querySelectorAll(".area-card"));
+    const riskCards = Array.from(document.querySelectorAll(".risk-card"));
+    const painSlider = document.querySelector("#painSlider");
+    const painValue = document.querySelector("#painValue");
+    const painStatus = document.querySelector("#painStatus");
+    const painDesc = document.querySelector("#painDesc");
+    const painEmoji = document.querySelector("#painEmoji");
+
+    const assessmentState = {
+      step: 1,
+      area: "",
+      risks: [],
+      pain: 0
+    };
+
+    const stepMeta = {
+      1: { counter: "步骤 1 / 3", name: "选择部位", progress: "33.33%" },
+      2: { counter: "步骤 2 / 3", name: "风险筛查", progress: "66.66%" },
+      3: { counter: "步骤 3 / 3", name: "疼痛程度", progress: "100%" },
+      4: { counter: "评估完成", name: "自查报告", progress: "100%" }
+    };
+
+    const painData = {
+      0: { emoji: "😊", status: "无痛", desc: "身体感觉完全正常，无任何不适。" },
+      1: { emoji: "🙂", status: "轻微疼痛", desc: "仅在专注时能感觉到，基本不影响生活。" },
+      2: { emoji: "🙂", status: "轻微疼痛", desc: "偶尔隐隐作痛，对日常活动影响极小。" },
+      3: { emoji: "😐", status: "轻微疼痛", desc: "明显感到疼痛，但仍能忍受并专注工作。" },
+      4: { emoji: "😐", status: "中度疼痛", desc: "疼痛无法忽视，开始干扰部分日常活动。" },
+      5: { emoji: "😕", status: "中度疼痛", desc: "疼痛明显且持续存在，影响注意力。" },
+      6: { emoji: "😕", status: "中度疼痛", desc: "疼痛较重，可能影响睡眠质量。" },
+      7: { emoji: "😟", status: "剧烈疼痛", desc: "疼痛难以忍受，建议先咨询专业人士。" },
+      8: { emoji: "😖", status: "剧烈疼痛", desc: "疼痛剧烈，暂不建议自行训练。" },
+      9: { emoji: "😫", status: "剧烈疼痛", desc: "极度痛苦，建议尽快就医或咨询专业人士。" },
+      10: { emoji: "😫", status: "剧烈疼痛", desc: "难以言表的剧烈疼痛，请优先寻求专业帮助。" }
+    };
+
+    function setHomeSelection(element) {
+      document.querySelectorAll("[data-home-select]").forEach(item => item.classList.remove("selected"));
+      element.classList.add("selected");
+    }
+
+    document.querySelectorAll("[data-home-select]").forEach(item => {
+      item.addEventListener("click", () => {
+        setHomeSelection(item);
+      });
+    });
+
+    document.querySelectorAll("[data-open-assessment]").forEach(item => {
+      item.addEventListener("click", () => {
+        openAssessment();
+      });
+    });
+
+    document.querySelectorAll(".nav-item").forEach(item => {
+      item.addEventListener("click", event => {
+        event.preventDefault();
+        document.querySelectorAll(".nav-item").forEach(nav => nav.classList.remove("active"));
+        item.classList.add("active");
+      });
+    });
+
+    heroButton.addEventListener("click", () => {
+      if (heroIndex === 0) {
+        openAssessment();
+      } else {
+        heroButton.classList.add("selected");
+        window.setTimeout(() => heroButton.classList.remove("selected"), 280);
+      }
+    });
+
+    function openAssessment() {
+      window.clearInterval(heroTimer);
+      homeView.classList.add("hidden");
+      assessmentView.classList.remove("hidden");
+      bottomNav.classList.add("hidden");
+      resetAssessment();
+    }
+
+    function closeAssessment() {
+      assessmentView.classList.add("hidden");
+      homeView.classList.remove("hidden");
+      bottomNav.classList.remove("hidden");
+      startHeroTimer();
+    }
+
+    function resetAssessment() {
+      assessmentState.step = 1;
+      assessmentState.area = "";
+      assessmentState.risks = [];
+      assessmentState.pain = Number(painSlider.value || 0);
+      areaCards.forEach(card => card.classList.remove("selected"));
+      riskCards.forEach(card => card.classList.remove("selected"));
+      renderAssessmentStep();
+    }
+
+    function renderAssessmentStep() {
+      const meta = stepMeta[assessmentState.step];
+      stepCounter.textContent = meta.counter;
+      stepName.textContent = meta.name;
+      assessmentProgress.style.width = meta.progress;
+      assessmentSteps.forEach(step => {
+        step.classList.toggle("active", Number(step.dataset.step) === assessmentState.step);
+      });
+
+      if (assessmentState.step === 1) {
+        assessmentNext.textContent = "下一步";
+        assessmentNext.disabled = !assessmentState.area;
+      }
+
+      if (assessmentState.step === 2) {
+        assessmentNext.textContent = "下一步";
+        assessmentNext.disabled = assessmentState.risks.length === 0;
+      }
+
+      if (assessmentState.step === 3) {
+        assessmentNext.textContent = "完成测评";
+        assessmentNext.disabled = false;
+      }
+
+      if (assessmentState.step === 4) {
+        assessmentNext.textContent = "返回首页";
+        assessmentNext.disabled = false;
+        renderReport();
+      }
+    }
+
+    areaCards.forEach(card => {
+      card.addEventListener("click", () => {
+        areaCards.forEach(item => item.classList.remove("selected"));
+        card.classList.add("selected");
+        assessmentState.area = card.dataset.area;
+        renderAssessmentStep();
+      });
+    });
+
+    riskCards.forEach(card => {
+      card.addEventListener("click", () => {
+        const risk = card.dataset.risk;
+        if (risk === "none") {
+          assessmentState.risks = ["none"];
+          riskCards.forEach(item => item.classList.remove("selected"));
+          card.classList.add("selected");
+        } else {
+          assessmentState.risks = assessmentState.risks.filter(item => item !== "none");
+          riskCards.find(item => item.dataset.risk === "none")?.classList.remove("selected");
+          card.classList.toggle("selected");
+          if (card.classList.contains("selected")) {
+            assessmentState.risks.push(risk);
+          } else {
+            assessmentState.risks = assessmentState.risks.filter(item => item !== risk);
+          }
+        }
+        renderAssessmentStep();
+      });
+    });
+
+    painSlider.addEventListener("input", event => {
+      const value = Number(event.target.value);
+      const data = painData[value];
+      assessmentState.pain = value;
+      painValue.textContent = value;
+      painStatus.textContent = data.status;
+      painDesc.textContent = data.desc;
+      painEmoji.textContent = data.emoji;
+      painEmoji.style.transform = "scale(1.18)";
+      window.setTimeout(() => {
+        painEmoji.style.transform = "scale(1)";
+      }, 150);
+    });
+
+    assessmentNext.addEventListener("click", () => {
+      if (assessmentState.step < 4) {
+        assessmentState.step += 1;
+        renderAssessmentStep();
+      } else {
+        closeAssessment();
+      }
+    });
+
+    assessmentBack.addEventListener("click", () => {
+      if (assessmentState.step > 1) {
+        assessmentState.step -= 1;
+        renderAssessmentStep();
+      } else {
+        closeAssessment();
+      }
+    });
+
+    function renderReport() {
+      const hasRisk = assessmentState.risks.some(risk => risk !== "none");
+      const highPain = assessmentState.pain >= 7;
+      const reportIcon = document.querySelector("#reportIcon");
+      const reportRisk = document.querySelector("#reportRisk");
+      const reportTitle = document.querySelector("#reportTitle");
+      const reportDesc = document.querySelector("#reportDesc");
+      const reportArea = document.querySelector("#reportArea");
+      const reportPain = document.querySelector("#reportPain");
+      const programTitle = document.querySelector("#programTitle");
+
+      reportArea.textContent = assessmentState.area || "未选择";
+      reportPain.textContent = assessmentState.pain;
+      programTitle.textContent = `${assessmentState.area || "身体"}舒缓基础课`;
+
+      if (hasRisk || highPain) {
+        reportIcon.textContent = "warning";
+        reportRisk.textContent = "需谨慎";
+        reportTitle.textContent = "建议先咨询专业人士";
+        reportDesc.textContent = "你的自查中出现风险信号或疼痛程度较高，暂不建议自行训练。";
+      } else {
+        reportIcon.textContent = "check_circle";
+        reportRisk.textContent = "低风险";
+        reportTitle.textContent = "评估完成：建议开始轻度修复";
+        reportDesc.textContent = `基于你的自查，目前适合进行${assessmentState.area || "对应部位"}低强度拉伸和放松。`;
+      }
+    }
+
+    startHeroTimer();
+  </script>
+</body>
+</html>

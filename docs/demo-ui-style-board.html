@@ -1,0 +1,897 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>身体拯救计划 UI 风格板</title>
+  <style>
+    :root {
+      --ink: #17211d;
+      --muted: #66736e;
+      --page: #f4f6f3;
+      --line: rgba(23, 33, 29, .12);
+      --shadow: 0 18px 48px rgba(24, 37, 32, .14);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: #eef2ef;
+      color: var(--ink);
+      font-family: "PingFang SC", "Microsoft YaHei", sans-serif;
+    }
+
+    .board {
+      width: min(1440px, 100%);
+      margin: 0 auto;
+      padding: 40px 32px 56px;
+    }
+
+    .board-head {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 28px;
+      align-items: end;
+      margin-bottom: 28px;
+    }
+
+    .eyebrow {
+      margin: 0 0 10px;
+      color: #4b6b5e;
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 34px;
+      line-height: 1.18;
+      letter-spacing: 0;
+    }
+
+    .intro {
+      margin: 12px 0 0;
+      max-width: 760px;
+      color: var(--muted);
+      font-size: 16px;
+      line-height: 1.8;
+    }
+
+    .legend {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      max-width: 420px;
+    }
+
+    .pill {
+      padding: 8px 12px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: rgba(255, 255, 255, .62);
+      color: #4f5c57;
+      font-size: 13px;
+      white-space: nowrap;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(260px, 1fr));
+      gap: 22px;
+    }
+
+    .style-card {
+      min-width: 0;
+    }
+
+    .style-meta {
+      min-height: 138px;
+      padding: 18px 18px 16px;
+      background: rgba(255, 255, 255, .72);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      margin-bottom: 14px;
+    }
+
+    .style-meta h2 {
+      margin: 0 0 8px;
+      font-size: 20px;
+      line-height: 1.25;
+      letter-spacing: 0;
+    }
+
+    .style-meta p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.65;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 12px;
+    }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      height: 24px;
+      padding: 0 8px;
+      border-radius: 999px;
+      font-size: 12px;
+      background: rgba(23, 33, 29, .08);
+      color: #42524c;
+    }
+
+    .phone {
+      width: 100%;
+      aspect-ratio: 390 / 844;
+      border-radius: 34px;
+      padding: 12px;
+      background: #111;
+      box-shadow: var(--shadow);
+    }
+
+    .screen {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      border-radius: 26px;
+    }
+
+    .status {
+      height: 30px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 18px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .status-dots {
+      display: flex;
+      gap: 4px;
+      align-items: center;
+    }
+
+    .dot {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: currentColor;
+      opacity: .7;
+    }
+
+    .app-content {
+      padding: 12px 18px 18px;
+    }
+
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 18px;
+    }
+
+    .brand {
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: 0;
+    }
+
+    .icon-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      font-size: 16px;
+    }
+
+    .hero {
+      position: relative;
+      min-height: 150px;
+      padding: 18px;
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    .hero h3 {
+      margin: 0;
+      max-width: 210px;
+      font-size: 25px;
+      line-height: 1.18;
+      letter-spacing: 0;
+    }
+
+    .hero p {
+      margin: 10px 0 0;
+      max-width: 210px;
+      font-size: 12px;
+      line-height: 1.55;
+    }
+
+    .figure {
+      position: absolute;
+      right: 12px;
+      bottom: 8px;
+      width: 84px;
+      height: 120px;
+    }
+
+    .figure::before,
+    .figure::after {
+      content: "";
+      position: absolute;
+      background: currentColor;
+    }
+
+    .figure::before {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      top: 0;
+      left: 20px;
+      opacity: .92;
+    }
+
+    .figure::after {
+      width: 62px;
+      height: 72px;
+      border-radius: 30px 30px 16px 16px;
+      top: 38px;
+      left: 10px;
+      transform: rotate(-8deg);
+      opacity: .78;
+    }
+
+    .quick {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .quick-card {
+      min-height: 88px;
+      padding: 13px;
+      border-radius: 8px;
+    }
+
+    .quick-card strong {
+      display: block;
+      font-size: 15px;
+      line-height: 1.3;
+      margin-bottom: 8px;
+    }
+
+    .quick-card span {
+      display: block;
+      font-size: 11px;
+      line-height: 1.45;
+      opacity: .78;
+    }
+
+    .section-title {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin: 18px 0 10px;
+      font-size: 16px;
+      font-weight: 800;
+    }
+
+    .section-title small {
+      font-size: 11px;
+      font-weight: 700;
+      opacity: .7;
+    }
+
+    .course {
+      display: grid;
+      grid-template-columns: 78px 1fr;
+      gap: 12px;
+      min-height: 88px;
+      padding: 10px;
+      border-radius: 8px;
+      margin-bottom: 10px;
+    }
+
+    .thumb {
+      border-radius: 8px;
+      min-height: 68px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .thumb::before {
+      content: "";
+      position: absolute;
+      inset: 14px 20px 8px;
+      border-radius: 28px 28px 12px 12px;
+      background: currentColor;
+      opacity: .55;
+    }
+
+    .thumb::after {
+      content: "";
+      position: absolute;
+      top: 8px;
+      left: 28px;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: currentColor;
+      opacity: .8;
+    }
+
+    .course h4 {
+      margin: 2px 0 7px;
+      font-size: 14px;
+      line-height: 1.3;
+    }
+
+    .course p {
+      margin: 0;
+      font-size: 11px;
+      line-height: 1.45;
+      opacity: .7;
+    }
+
+    .mini-tags {
+      display: flex;
+      gap: 5px;
+      margin-top: 8px;
+      flex-wrap: wrap;
+    }
+
+    .mini-tags i {
+      font-style: normal;
+      font-size: 10px;
+      padding: 4px 6px;
+      border-radius: 999px;
+    }
+
+    .nav {
+      position: absolute;
+      left: 14px;
+      right: 14px;
+      bottom: 12px;
+      height: 54px;
+      border-radius: 18px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      align-items: center;
+      text-align: center;
+      font-size: 10px;
+      font-weight: 700;
+      backdrop-filter: blur(18px);
+    }
+
+    .nav div {
+      display: grid;
+      gap: 4px;
+      justify-items: center;
+    }
+
+    .nav b {
+      width: 18px;
+      height: 18px;
+      border-radius: 6px;
+      display: block;
+    }
+
+    /* Style A */
+    .a .screen {
+      background: #f6faf8;
+      color: #143229;
+    }
+
+    .a .status,
+    .a .brand {
+      color: #143229;
+    }
+
+    .a .icon-btn {
+      background: #e4efe9;
+      color: #245445;
+    }
+
+    .a .hero {
+      background:
+        linear-gradient(120deg, rgba(221, 242, 232, .98), rgba(255, 255, 255, .5)),
+        radial-gradient(circle at 90% 20%, #bddfd1, transparent 34%);
+      border: 1px solid rgba(36, 84, 69, .12);
+    }
+
+    .a .hero p,
+    .a .figure {
+      color: #3b6b5a;
+    }
+
+    .a .quick-card,
+    .a .course {
+      background: #fff;
+      border: 1px solid rgba(36, 84, 69, .1);
+      box-shadow: 0 8px 22px rgba(36, 84, 69, .08);
+    }
+
+    .a .quick-card:first-child {
+      background: #173d32;
+      color: #fff;
+    }
+
+    .a .thumb {
+      background: #e5f1ea;
+      color: #5d927f;
+    }
+
+    .a .mini-tags i {
+      background: #edf5f1;
+      color: #32614f;
+    }
+
+    .a .nav {
+      background: rgba(255, 255, 255, .86);
+      color: #49665a;
+      box-shadow: 0 8px 28px rgba(23, 61, 50, .14);
+    }
+
+    .a .nav b {
+      background: #d9eae2;
+    }
+
+    /* Style B */
+    .b .screen {
+      background: #f4f8fb;
+      color: #10273a;
+    }
+
+    .b .hero {
+      background:
+        linear-gradient(135deg, #dff0ff, #fff 60%),
+        radial-gradient(circle at 82% 80%, #f8b36f, transparent 36%);
+      border: 1px solid rgba(19, 87, 132, .12);
+    }
+
+    .b .brand {
+      color: #0d3957;
+    }
+
+    .b .icon-btn {
+      background: #e2eef7;
+      color: #17567c;
+      border-radius: 8px;
+    }
+
+    .b .hero h3 {
+      color: #0b3d5f;
+    }
+
+    .b .hero p,
+    .b .figure {
+      color: #236487;
+    }
+
+    .b .quick-card {
+      background: #fff;
+      border: 1px solid rgba(18, 82, 126, .1);
+    }
+
+    .b .quick-card:first-child {
+      background: #0d4c73;
+      color: white;
+    }
+
+    .b .quick-card:nth-child(2) {
+      background: #fff3e4;
+      color: #70441a;
+    }
+
+    .b .course {
+      background: #fff;
+      border: 1px solid rgba(18, 82, 126, .1);
+      box-shadow: 0 10px 20px rgba(41, 87, 114, .08);
+    }
+
+    .b .thumb {
+      background: #e5f2fb;
+      color: #5b9fc3;
+    }
+
+    .b .mini-tags i {
+      background: #e8f3fb;
+      color: #1e668f;
+    }
+
+    .b .nav {
+      background: rgba(13, 76, 115, .94);
+      color: white;
+    }
+
+    .b .nav b {
+      background: rgba(255,255,255,.36);
+    }
+
+    /* Style C */
+    .c .screen {
+      background: #f8f3eb;
+      color: #30251a;
+    }
+
+    .c .brand {
+      color: #30251a;
+    }
+
+    .c .icon-btn {
+      background: #efe3d0;
+      color: #6d4f2e;
+    }
+
+    .c .hero {
+      background:
+        linear-gradient(120deg, #fffaf1, #eadbc4),
+        radial-gradient(circle at 85% 35%, #8fb6a6, transparent 34%);
+      border: 1px solid rgba(78, 55, 29, .14);
+    }
+
+    .c .hero h3 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 28px;
+      font-weight: 700;
+    }
+
+    .c .hero p,
+    .c .figure {
+      color: #66503a;
+    }
+
+    .c .quick-card,
+    .c .course {
+      background: rgba(255, 252, 246, .9);
+      border: 1px solid rgba(78, 55, 29, .12);
+      box-shadow: 0 9px 26px rgba(83, 64, 41, .08);
+    }
+
+    .c .quick-card:first-child {
+      background: #2d5a4e;
+      color: white;
+    }
+
+    .c .thumb {
+      background: #eadfcf;
+      color: #967c5d;
+    }
+
+    .c .mini-tags i {
+      background: #efe4d3;
+      color: #6e5437;
+    }
+
+    .c .nav {
+      background: rgba(255, 252, 246, .9);
+      color: #6d5d4d;
+      border: 1px solid rgba(78, 55, 29, .1);
+    }
+
+    .c .nav b {
+      background: #e7d8c3;
+    }
+
+    /* Style D */
+    .d .screen {
+      background: #111817;
+      color: #edf9f5;
+    }
+
+    .d .status,
+    .d .brand {
+      color: #edf9f5;
+    }
+
+    .d .icon-btn {
+      background: rgba(255,255,255,.1);
+      color: #c8fff0;
+      border: 1px solid rgba(255,255,255,.12);
+    }
+
+    .d .hero {
+      background:
+        linear-gradient(135deg, rgba(28, 55, 50, .96), rgba(16, 24, 23, .9)),
+        radial-gradient(circle at 85% 35%, #f4c66b, transparent 28%);
+      border: 1px solid rgba(212, 255, 237, .14);
+    }
+
+    .d .hero h3 {
+      color: #f2fff9;
+    }
+
+    .d .hero p {
+      color: #bad5cc;
+    }
+
+    .d .figure {
+      color: #f4c66b;
+    }
+
+    .d .quick-card,
+    .d .course {
+      background: rgba(255, 255, 255, .07);
+      border: 1px solid rgba(255, 255, 255, .1);
+    }
+
+    .d .quick-card:first-child {
+      background: #e7c267;
+      color: #111817;
+    }
+
+    .d .quick-card span,
+    .d .course p {
+      opacity: .72;
+    }
+
+    .d .thumb {
+      background: rgba(255,255,255,.09);
+      color: #80d9c2;
+    }
+
+    .d .mini-tags i {
+      background: rgba(128, 217, 194, .14);
+      color: #9fe9d6;
+    }
+
+    .d .nav {
+      background: rgba(21, 32, 30, .86);
+      border: 1px solid rgba(255,255,255,.1);
+      color: #b9d2ca;
+    }
+
+    .d .nav b {
+      background: rgba(244,198,107,.36);
+    }
+
+    @media (max-width: 1180px) {
+      .grid {
+        grid-template-columns: repeat(2, minmax(280px, 1fr));
+      }
+    }
+
+    @media (max-width: 720px) {
+      .board {
+        padding: 26px 14px 40px;
+      }
+
+      .board-head {
+        grid-template-columns: 1fr;
+      }
+
+      .legend {
+        justify-content: flex-start;
+      }
+
+      .grid {
+        grid-template-columns: 1fr;
+      }
+
+      h1 {
+        font-size: 28px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="board">
+    <header class="board-head">
+      <div>
+        <p class="eyebrow">身体拯救计划 / UI Style Board</p>
+        <h1>四个可选风格方向</h1>
+        <p class="intro">每个方向都用同样的信息结构：身体自测、运动小白启动、5分钟急救和训练卡片。你可以先选整体气质，再微调颜色、按钮、卡片和文案。</p>
+      </div>
+      <div class="legend" aria-label="设计判断标准">
+        <span class="pill">P0：运动小白</span>
+        <span class="pill">P0：久坐疼痛</span>
+        <span class="pill">网页模拟小程序</span>
+        <span class="pill">先选风格再做 Demo</span>
+      </div>
+    </header>
+
+    <section class="grid" aria-label="UI 风格方案">
+      <article class="style-card">
+        <div class="style-meta">
+          <h2>A. 专业清爽</h2>
+          <p>像可信的健康管理小程序，温和、干净、风险感低。适合第一版稳妥上线。</p>
+          <div class="tags">
+            <span class="tag">推荐</span>
+            <span class="tag">健康绿</span>
+            <span class="tag">专业可信</span>
+          </div>
+        </div>
+        <div class="phone a">
+          <div class="screen">
+            <div class="status"><span>9:41</span><span class="status-dots"><i class="dot"></i><i class="dot"></i><i class="dot"></i></span></div>
+            <div class="app-content">
+              <div class="topbar"><div class="brand">身体拯救计划</div><div class="icon-btn">⌕</div></div>
+              <div class="hero">
+                <h3>今天，让身体轻一点</h3>
+                <p>从 5 分钟开始，缓解久坐不适，重新学会安全运动。</p>
+                <div class="figure"></div>
+              </div>
+              <div class="quick">
+                <div class="quick-card"><strong>疼痛自测</strong><span>肩颈、腰背、膝盖，先判断能不能练。</span></div>
+                <div class="quick-card"><strong>小白启动营</strong><span>器械不会用，也能一步一步开始。</span></div>
+              </div>
+              <div class="section-title">今日 5 分钟 <small>查看全部</small></div>
+              <div class="course">
+                <div class="thumb"></div>
+                <div>
+                  <h4>办公桌肩颈急救</h4>
+                  <p>3 个动作，缓解低头后的紧绷感。</p>
+                  <div class="mini-tags"><i>5分钟</i><i>无器械</i><i>低强度</i></div>
+                </div>
+              </div>
+              <div class="course">
+                <div class="thumb"></div>
+                <div>
+                  <h4>第一次进健身房</h4>
+                  <p>先认识器械，再开始低压力训练。</p>
+                  <div class="mini-tags"><i>小白</i><i>器械</i></div>
+                </div>
+              </div>
+            </div>
+            <nav class="nav"><div><b></b>首页</div><div><b></b>自测</div><div><b></b>训练</div><div><b></b>我的</div></nav>
+          </div>
+        </div>
+      </article>
+
+      <article class="style-card">
+        <div class="style-meta">
+          <h2>B. 年轻轻运动</h2>
+          <p>更像年轻人的运动工具，颜色明快，动机更强。适合强调小白启动和打卡。</p>
+          <div class="tags">
+            <span class="tag">活力</span>
+            <span class="tag">蓝橙</span>
+            <span class="tag">打卡友好</span>
+          </div>
+        </div>
+        <div class="phone b">
+          <div class="screen">
+            <div class="status"><span>9:41</span><span class="status-dots"><i class="dot"></i><i class="dot"></i><i class="dot"></i></span></div>
+            <div class="app-content">
+              <div class="topbar"><div class="brand">身体拯救计划</div><div class="icon-btn">⌕</div></div>
+              <div class="hero">
+                <h3>先动 5 分钟，不硬扛</h3>
+                <p>从不会练、怕疼、没动力，到每天完成一个小动作。</p>
+                <div class="figure"></div>
+              </div>
+              <div class="quick">
+                <div class="quick-card"><strong>今日打卡</strong><span>第 1 天，从身体唤醒开始。</span></div>
+                <div class="quick-card"><strong>5分钟急救</strong><span>久坐肩颈紧，先做低强度松解。</span></div>
+              </div>
+              <div class="section-title">适合你的计划 <small>换一批</small></div>
+              <div class="course">
+                <div class="thumb"></div>
+                <div>
+                  <h4>新手器械入门</h4>
+                  <p>跑步机、椭圆机、划船机怎么选。</p>
+                  <div class="mini-tags"><i>小白</i><i>12分钟</i></div>
+                </div>
+              </div>
+              <div class="course">
+                <div class="thumb"></div>
+                <div>
+                  <h4>腰背酸胀放松</h4>
+                  <p>办公室也能完成的微运动组合。</p>
+                  <div class="mini-tags"><i>办公族</i><i>无器械</i></div>
+                </div>
+              </div>
+            </div>
+            <nav class="nav"><div><b></b>首页</div><div><b></b>自测</div><div><b></b>训练</div><div><b></b>我的</div></nav>
+          </div>
+        </div>
+      </article>
+
+      <article class="style-card">
+        <div class="style-meta">
+          <h2>C. 温和疗愈</h2>
+          <p>更有陪伴感和放松感，适合疼痛、焦虑、长期久坐用户。但商业感会弱一些。</p>
+          <div class="tags">
+            <span class="tag">温柔</span>
+            <span class="tag">自然色</span>
+            <span class="tag">低压力</span>
+          </div>
+        </div>
+        <div class="phone c">
+          <div class="screen">
+            <div class="status"><span>9:41</span><span class="status-dots"><i class="dot"></i><i class="dot"></i><i class="dot"></i></span></div>
+            <div class="app-content">
+              <div class="topbar"><div class="brand">身体拯救计划</div><div class="icon-btn">⌕</div></div>
+              <div class="hero">
+                <h3>别急，先让身体松下来</h3>
+                <p>疼痛不是失败信号，我们先从安全、轻柔、能坚持的动作开始。</p>
+                <div class="figure"></div>
+              </div>
+              <div class="quick">
+                <div class="quick-card"><strong>哪里不舒服</strong><span>先自测，再选择适合你的动作。</span></div>
+                <div class="quick-card"><strong>办公桌微运动</strong><span>不换衣服，不出汗，也能开始。</span></div>
+              </div>
+              <div class="section-title">低压力练习 <small>更多</small></div>
+              <div class="course">
+                <div class="thumb"></div>
+                <div>
+                  <h4>肩颈放松 3 步</h4>
+                  <p>适合下午疲惫、低头后紧绷。</p>
+                  <div class="mini-tags"><i>轻柔</i><i>5分钟</i></div>
+                </div>
+              </div>
+              <div class="course">
+                <div class="thumb"></div>
+                <div>
+                  <h4>睡前腰背舒缓</h4>
+                  <p>降低紧张感，避免硬拉硬扯。</p>
+                  <div class="mini-tags"><i>睡前</i><i>低强度</i></div>
+                </div>
+              </div>
+            </div>
+            <nav class="nav"><div><b></b>首页</div><div><b></b>自测</div><div><b></b>训练</div><div><b></b>我的</div></nav>
+          </div>
+        </div>
+      </article>
+
+      <article class="style-card">
+        <div class="style-meta">
+          <h2>D. 高级运动实验室</h2>
+          <p>更强品牌感和科技感，适合强调 AI、自测、运动处方。第一眼记忆点强。</p>
+          <div class="tags">
+            <span class="tag">科技</span>
+            <span class="tag">深色</span>
+            <span class="tag">AI 感</span>
+          </div>
+        </div>
+        <div class="phone d">
+          <div class="screen">
+            <div class="status"><span>9:41</span><span class="status-dots"><i class="dot"></i><i class="dot"></i><i class="dot"></i></span></div>
+            <div class="app-content">
+              <div class="topbar"><div class="brand">身体拯救计划</div><div class="icon-btn">⌕</div></div>
+              <div class="hero">
+                <h3>扫描你的运动风险</h3>
+                <p>用自测把风险前置，再推荐今天能做的训练。</p>
+                <div class="figure"></div>
+              </div>
+              <div class="quick">
+                <div class="quick-card"><strong>AI 自查</strong><span>5 个问题，判断今天能不能练。</span></div>
+                <div class="quick-card"><strong>身体雷达</strong><span>肩颈、腰背、膝盖状态追踪。</span></div>
+              </div>
+              <div class="section-title">今日处方 <small>生成中</small></div>
+              <div class="course">
+                <div class="thumb"></div>
+                <div>
+                  <h4>颈肩低风险松解</h4>
+                  <p>适合轻度紧绷，无麻木无外伤。</p>
+                  <div class="mini-tags"><i>风险低</i><i>5分钟</i></div>
+                </div>
+              </div>
+              <div class="course">
+                <div class="thumb"></div>
+                <div>
+                  <h4>小白启动扫描</h4>
+                  <p>从体能和器械熟悉度开始推荐。</p>
+                  <div class="mini-tags"><i>AI</i><i>新手</i></div>
+                </div>
+              </div>
+            </div>
+            <nav class="nav"><div><b></b>首页</div><div><b></b>自测</div><div><b></b>训练</div><div><b></b>我的</div></nav>
+          </div>
+        </div>
+      </article>
+    </section>
+  </main>
+</body>
+</html>
